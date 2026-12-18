@@ -129,6 +129,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <div className="footer-brand__name">Auto Scrap Removal</div>
             <p><Link to="/privacy">Privacy policy</Link> <span aria-hidden="true">·</span> <Link to="/terms">Terms</Link></p>
             <p className="site-footer__copy">© 2026 Auto Scrap Removal</p>
+            <Link to="/admin" className="footer-admin-login">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              Login as Admin
+            </Link>
           </div>
         </div>
       </footer>
