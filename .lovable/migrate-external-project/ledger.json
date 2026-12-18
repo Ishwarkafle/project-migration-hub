@@ -1,0 +1,15 @@
+[
+  {"capability":"code: public pages and metadata","source":"src/routes public pages and components","outcome":"migrate","status":"pending","next_action":"recreate and verify every public page and asset"},
+  {"capability":"code: four-step guest quote form","source":"src/routes/quote.tsx and src/legacy/js/quote-flow.ts","outcome":"migrate","status":"pending","next_action":"preserve validation, review, reference confirmation and error states"},
+  {"capability":"code: staff enquiry dashboard","source":"src/routes/admin.tsx and src/legacy/js/admin-dashboard.ts","outcome":"migrate","status":"pending","next_action":"preserve sign-in, filters, status updates, notes, photos, deletion, CSV export and activity log"},
+  {"capability":"schema: enquiries, roles, staff profiles, invites, notes, photos, audit and mail jobs","source":"drizzle/migrations/0000_migration.sql","outcome":"migrate","status":"pending","next_action":"create equivalent Lovable Cloud schema and access policies"},
+  {"capability":"records: application tables","source":"archive inspection","outcome":"migrate","status":"pending","next_action":"request filtered CSV or JSON exports; archive contains no record export"},
+  {"capability":"auth identities: staff users","source":"archive inspection","outcome":"migrate","status":"pending","next_action":"request staff user export with original user IDs and email addresses"},
+  {"capability":"authorization: admin and viewer staff roles","source":"migration SQL and dashboard code","outcome":"migrate","status":"pending","next_action":"preserve role checks and verify with staff accounts"},
+  {"capability":"uploaded photo bytes","source":"archive inspection","outcome":"migrate","status":"pending","next_action":"request original uploads if any; new uploads use private Cloud storage"},
+  {"capability":"owner enquiry notifications","source":"src/routes/api/public/enquiries.ts","outcome":"preserve","status":"pending","next_action":"verify notification path with available Lovable email configuration"},
+  {"capability":"public endpoints and legacy URLs","source":"routes, redirects and source ledger","outcome":"migrate","status":"pending","next_action":"verify enquiry API, health, robots, sitemap and redirects"},
+  {"capability":"schedule: 24-month retention purge","source":"source migration ledger and site configuration","outcome":"migrate","status":"pending","next_action":"inspect and implement a scheduled retention purge"},
+  {"capability":"photo metadata stripping","source":"source migration ledger","outcome":"migrate","status":"pending","next_action":"inspect photo flow and preserve safe upload handling"},
+  {"capability":"rate limiting","source":"source migration ledger","outcome":"drop","status":"accepted","next_action":"retain honeypot; follow platform no-backend-rate-limiting guidance"}
+]

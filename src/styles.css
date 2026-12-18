@@ -8,6 +8,14 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./legacy/css/tokens.css";
+@import "./legacy/css/brand.css";
+@import "./legacy/css/base.css";
+@import "./legacy/css/components.css";
+@import "./legacy/css/pages.css";
+@import "./legacy/css/quote.css";
+@import "./legacy/css/admin.css";
+@import "./legacy/css/studio.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -73,6 +81,11 @@
 }
 
 :root {
+  --color-night: oklch(0.19 0.035 255);
+  --color-night-soft: oklch(0.25 0.04 255);
+  --color-hero-text: oklch(0.99 0.003 90);
+  --color-hero-muted: oklch(0.86 0.015 250);
+  --color-dark-line: oklch(1 0 0 / 16%);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
