@@ -1,6 +1,7 @@
 // @ts-nocheck -- ported from the original vanilla admin.js; data now comes from Lovable Cloud with row-level security.
 import { supabase } from "@/integrations/supabase/client";
 import { SERVICE_LABELS, STATUS_LABELS } from "@/lib/site-config";
+import { passwordChangeError } from "@/lib/password-change";
 
 export function initAdminDashboard(): () => void {
   var $ = function (id) { return document.getElementById(id); };
@@ -19,7 +20,7 @@ export function initAdminDashboard(): () => void {
     return n;
   }
   function fmtDate(v) { return new Date(v).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }); }
-  function banner(msg) { $("banner").textContent = msg || ""; $("banner").hidden = !msg; }
+  function banner(msg, kind) { $("banner").textContent = msg || ""; $("banner").hidden = !msg; $("banner").dataset.kind = kind || "error"; }
   function check(res) { if (res.error) throw res.error; return res.data; }
   function audit(action, entity, entityId, detail) {
     if (!state.admin) return;
@@ -52,6 +53,7 @@ export function initAdminDashboard(): () => void {
     $("password").value = "";
     if (state.mode === "reset") setMode("reset", message); else setMode("signin", message);
     if ($("detail").open) $("detail").close();
+    if ($("password-dialog").open) $("password-dialog").close();
   }
   function showApp() {
     $("login-view").hidden = true;
@@ -116,6 +118,47 @@ export function initAdminDashboard(): () => void {
     audit("logout", "admin", null, null);
     await supabase.auth.signOut();
     showLogin("");
+  });
+
+  /* ---------- signed-in password change ---------- */
+  var passwordDialog = $("password-dialog");
+  function closePasswordDialog() { passwordDialog.close(); }
+  on($("change-password-btn"), "click", function () {
+    $("password-form").reset();
+    $("password-error").hidden = true;
+    $("password-error").textContent = "";
+    passwordDialog.showModal();
+  });
+  on($("password-close"), "click", closePasswordDialog);
+  on($("password-cancel"), "click", closePasswordDialog);
+  on(passwordDialog, "click", function (event) { if (event.target === passwordDialog) closePasswordDialog(); });
+  on(passwordDialog, "close", function () { $("change-password-btn").focus(); });
+  on($("password-form"), "submit", async function (event) {
+    event.preventDefault();
+    var current = $("current-password").value;
+    var next = $("new-password").value;
+    var validation = passwordChangeError(current, next, $("confirm-password").value);
+    var error = $("password-error");
+    if (validation) {
+      error.textContent = validation;
+      error.hidden = false;
+      return;
+    }
+    var save = $("password-save");
+    save.disabled = true;
+    error.hidden = true;
+    try {
+      var result = await supabase.auth.updateUser({ password: next, current_password: current });
+      if (result.error) throw result.error;
+      closePasswordDialog();
+      banner("Password updated.", "success");
+      audit("password_change", "admin", null, null);
+    } catch (err) {
+      error.textContent = err && err.message ? err.message : "Couldn’t update the password. Please try again.";
+      error.hidden = false;
+    } finally {
+      save.disabled = false;
+    }
   });
 
   /* ---------- tabs ---------- */

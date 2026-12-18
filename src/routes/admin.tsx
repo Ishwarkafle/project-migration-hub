@@ -66,6 +66,7 @@ function AdminPage() {
         </nav>
         <div className="a-user">
           <span id="user-label" className="a-user__label"></span>
+          <button type="button" className="a-btn" id="change-password-btn">Change password</button>
           <button type="button" className="a-btn" id="logout-btn">Sign out</button>
         </div>
       </div>
@@ -128,6 +129,33 @@ function AdminPage() {
         <button type="button" className="a-btn" id="detail-close">Close</button>
       </div>
       <div className="a-dialog__body" id="detail-body"></div>
+    </dialog>
+
+    <dialog id="password-dialog" className="a-dialog a-dialog--small" aria-labelledby="password-title">
+      <div className="a-dialog__head">
+        <h2 id="password-title" className="a-dialog__title">Change password</h2>
+        <button type="button" className="a-btn" id="password-close">Close</button>
+      </div>
+      <form id="password-form" className="a-dialog__body a-password-form" noValidate>
+        <p className="a-muted">Enter your current password, then choose a new one for future sign-ins.</p>
+        <div className="a-field">
+          <label htmlFor="current-password">Current password</label>
+          <input id="current-password" name="currentPassword" type="password" autoComplete="current-password" required />
+        </div>
+        <div className="a-field">
+          <label htmlFor="new-password">New password</label>
+          <input id="new-password" name="newPassword" type="password" autoComplete="new-password" required minLength={8} />
+        </div>
+        <div className="a-field">
+          <label htmlFor="confirm-password">Confirm new password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} />
+        </div>
+        <p className="a-error" id="password-error" role="alert" hidden></p>
+        <div className="a-inline">
+          <button className="a-btn a-btn--primary" id="password-save" type="submit">Save new password</button>
+          <button className="a-btn" id="password-cancel" type="button">Cancel</button>
+        </div>
+      </form>
     </dialog>
   </div>
 

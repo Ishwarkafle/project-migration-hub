@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- `src/legacy/` holds the migrated styles and DOM controllers that preserve the source experience; keep their element IDs aligned with the route markup because the controllers query them directly.
